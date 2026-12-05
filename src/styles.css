@@ -61,3 +61,35 @@ h2{font-size:19px;margin:7px 0 0;letter-spacing:-.03em}
 footer{border-top:1px solid #ffffff15;margin-top:22px;padding-top:16px;display:flex;justify-content:space-between;gap:10px;color:#77736c;font-size:8px;letter-spacing:.12em}
 footer span:last-child{display:flex;align-items:center;gap:5px}
 @media(max-width:520px){.app-shell{width:min(100% - 22px,720px);padding-top:15px}.hero{padding:42px 5px 27px}.hero-stats div{padding:0 17px}.play-card{padding:17px}.section-heading{align-items:flex-start;flex-direction:column}.room-actions{grid-template-columns:1fr}.table-ring{height:260px}.seat{font-size:8px}.seat-left{left:-2px}.seat-right{right:-2px}footer{font-size:7px}}
+
+
+/* Multiplayer controls and live table */
+.pulse.offline{background:#a45b4b;box-shadow:0 0 10px #a45b4b}
+.field-label{display:block;color:#c3a366;font-size:9px;font-weight:700;letter-spacing:.14em;margin:15px 0 7px}
+.wide-input{display:block;width:100%;background:#090a0e;border:1px solid #ffffff24;border-radius:10px;color:#f5f1e8;padding:12px;font-size:12px;margin-bottom:5px}
+.cancel-queue{width:100%;margin-top:9px}
+.game-card{margin-top:20px}
+.players-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.player-chip{border:1px solid #ffffff20;border-radius:10px;background:#08090d;padding:11px;min-width:0}
+.player-chip.me{border-color:#c69d51;background:#c69d5110}
+.player-chip strong,.player-chip small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-chip strong{font-size:11px;color:#e9dfca}
+.player-chip small{font-size:9px;color:#89847b;margin-top:5px}
+.game-status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0;padding:12px;border:1px solid #c59a4b44;border-radius:10px;background:#c59a4b0c}
+.game-status strong{font-size:12px;color:#e8ca89}
+.game-status span{font-size:9px;color:#aaa08b}
+.bid-controls{display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
+.bid-controls select{min-width:0;background:#090a0e;border:1px solid #ffffff2b;border-radius:10px;color:#eee;padding:10px}
+.bid-controls .primary-btn{padding:12px;font-size:10px}
+.trick-area,.hand-area{margin-top:16px}
+.trick-cards{display:flex;gap:8px;flex-wrap:wrap;min-height:85px;padding:8px;border:1px dashed #ffffff24;border-radius:10px}
+.playing-card{width:50px;height:69px;border:1px solid #d4c8ac;border-radius:7px;background:linear-gradient(145deg,#fffdf6,#e9e2d2);color:#171717;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px;box-shadow:0 3px 8px #0006}
+.playing-card strong{font-size:15px;line-height:1}
+.playing-card span{font-size:20px;line-height:1}
+.playing-card small{font-size:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.red-suit{color:#b12d36!important}
+.hand-cards{display:flex;flex-wrap:wrap;gap:6px;padding:5px 0}
+.hand-card{cursor:pointer;transition:transform .12s ease}
+.hand-card:not(:disabled):hover{transform:translateY(-5px);border-color:#d3aa59}
+.hand-card:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:420px){.players-grid{grid-template-columns:1fr 1fr}.playing-card{width:43px;height:62px}.hand-cards{gap:4px}.game-status{align-items:flex-start;flex-direction:column}}
