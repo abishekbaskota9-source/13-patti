@@ -52,7 +52,7 @@ function startMatch(players) {
   matches.set(id, match);
   players.forEach((p, seat) => {
     clients.set(p.ws, { playerId: p.id, matchId: id });
-    send(p.ws, { type: "matchFound", matchId: id, seat, playerCount: 4, message: "Four real players connected. Match started." });
+    send(p.ws, { type: "matchFound", matchId: id, playerId: p.id, seat, playerCount: 4, message: "Four real players connected. Match started." });
   });
   sendStates(match);
 }
