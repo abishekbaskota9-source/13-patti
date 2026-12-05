@@ -68,7 +68,7 @@ function enterQueue(ws, name) {
 }
 
 function bid(match, playerId, amount) {
-  if (match.phase !== "bidding" || match.bids[playerId] !== undefined) return;
+  if (match.phase !== "bidding" || match.turnPlayerId !== playerId || match.bids[playerId] !== undefined) return;
   if (!Number.isInteger(amount) || amount < 1 || amount > 13) return;
   match.bids[playerId] = amount;
   if (Object.keys(match.bids).length === 4) {
