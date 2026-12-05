@@ -1,10 +1,21 @@
 services:
   - type: web
     name: 13-patti-realtime
-    runtime: docker
+    runtime: node
     plan: free
-    dockerfilePath: ./server/Dockerfile
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
     healthCheckPath: /health
+  - type: static
+    name: 13-patti-web
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
     envVars:
-      - key: NODE_ENV
-        value: production
+      - key: VITE_WS_URL
+        value: wss://13-patti-realtime.onrender.com/ws
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
