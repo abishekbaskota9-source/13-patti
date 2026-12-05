@@ -66,8 +66,9 @@ try {
 
   const seatZero = found.findIndex(m => m.seat === 0);
   const playerZero = found[seatZero];
+  const bidWaiters = clients.map(ws => nextMessage(ws, msg => msg.type === "gameState" && msg.bids[playerZero.playerId] === 3));
   clients[seatZero].send(JSON.stringify({ type: "bid", amount: 3 }));
-  const updatedStates = await Promise.all(clients.map(ws => nextMessage(ws, msg => msg.type === "gameState" && msg.bids[playerZero.playerId] === 3)));
+  const updatedStates = await Promise.all(bidWaiters);
   assert(updatedStates.every(s => s.bids[playerZero.playerId] === 3), "bid must sync to all four clients");
 
   const health = await fetch(`http://127.0.0.1:${port}/health`).then(r => r.json());
