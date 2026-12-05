@@ -1,52 +1,50 @@
 # 13 Patti
 
-A mobile-first, real-time multiplayer card game project.
+**Premium black-and-gold, four-player online trick-taking card game.**
 
-## Product goals
+This repository contains the first playable multiplayer prototype source: a React + TypeScript web client and a Node.js WebSocket server. The current rules implement a 13-card, four-seat Spades-trump trick-taking game (Call Break-style rules).
 
-- Public matchmaking for four real human players.
-- Private rooms with room codes.
-- Free Play and virtual-coin Challenge modes.
-- Reconnect support and clear connection/player status.
-- Shared game experience across web, Android, and iOS.
-- Premium black-and-gold interface.
+## Current implementation
 
-## Current development status
+- Responsive mobile-first web lobby and live match UI.
+- WebSocket public matchmaking: starts a table only after four connected human clients join.
+- Server-side shuffle and private 13-card hand dealing.
+- Server-authoritative bidding, turn order, follow-suit validation, trick winner and round score.
+- Four-client integration test in GitHub Actions.
+- Render Blueprint for the static web frontend and realtime Node service.
+- Capacitor configuration for future Android/iOS packaging.
 
-This repository is the new source-code home. This initial project setup is not yet a completed or production-ready game.
+## Deploy preview
 
-## Planned stack
+Use the [Render Blueprint deploy flow](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fabishekbaskota9-source%2F13-patti) and authorize access to this GitHub repository. The Blueprint creates:
+- `13-patti-web` — static frontend.
+- `13-patti-realtime` — WebSocket matchmaking/game server.
 
-- React + TypeScript + Vite for the client.
-- Capacitor for Android and iOS packaging.
-- Node.js + TypeScript + WebSocket server for authoritative multiplayer.
-- PostgreSQL for durable accounts, rooms, match records, and virtual-coin ledger.
-- GitHub Actions for checks and build automation.
+The free Render web service can sleep after 15 minutes without traffic and may take about a minute to wake. The prototype keeps queues and matches in process memory; restarts clear active sessions.
 
-Free-tier hosting and database services have quotas and may sleep or restrict persistent connections. Deployment must be load-tested before claiming reliable 24/7 matchmaking.
+## Local development
 
-## Fair-play and wallet boundary
+Frontend:
+```bash
+npm install
+npm run dev
+```
 
-The initial release uses virtual coins only. No cryptocurrency deposits, withdrawals, cash prizes, or real-money wagering are included. Any future real-money functionality requires appropriate legal authorization and compliant payment-provider approval.
+Realtime server:
+```bash
+cd server
+npm install
+npm start
+```
 
-## Development principles
+Set `VITE_WS_URL=ws://localhost:8080/ws` when building the frontend locally.
 
-1. Server-authoritative card dealing, turns, and scoring.
-2. Never represent bots as human players.
-3. Do not start a public match until four real players are seated, unless the user explicitly selects a clearly labelled bot practice mode.
-4. Validate every action on the server.
-5. Keep secrets in environment variables; never commit credentials.
+## Validation
 
-## Planned milestones
+GitHub Actions runs frontend TypeScript checks, a production Vite build, and a four-client WebSocket matchmaking integration test.
 
-- [ ] Scaffold client and server
-- [ ] Implement and test game rules
-- [ ] Implement public matchmaking and private rooms
-- [ ] Add reconnect and player presence
-- [ ] Add virtual wallet and match history
-- [ ] Add automated tests and CI
-- [ ] Deploy web version and verify multiplayer
-- [ ] Build Android APK
-- [ ] Build iOS app and prepare TestFlight distribution
+## Not production-ready yet
 
-Local setup instructions will be added with the application scaffold.
+The current prototype does not include durable player accounts, database-backed matchmaking, reconnect/rejoin, persistent match history, virtual-coin ledger, private-room service, rate limiting, anti-cheat review, load testing, or production monitoring. Do not use it for cash wagering, crypto deposits, withdrawals, or payouts. Challenge/coin economy remains a follow-up feature.
+
+This is an active prototype, not a claim of a continuously available production service.
