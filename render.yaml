@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: 13-patti-realtime
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
