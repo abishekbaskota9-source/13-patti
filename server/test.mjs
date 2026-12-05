@@ -43,20 +43,24 @@ function nextMessage(ws, predicate, timeout = 5000) {
 }
 
 const clients = [];
+const matchWaiters = [];
+const stateWaiters = [];
 try {
   await waitForServer();
   for (let i = 0; i < 4; i++) {
     const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`);
     clients.push(ws);
     await once(ws, "open");
+    matchWaiters.push(nextMessage(ws, msg => msg.type === "matchFound"));
+    stateWaiters.push(nextMessage(ws, msg => msg.type === "gameState"));
     ws.send(JSON.stringify({ type: "findMatch", name: `TestPlayer${i + 1}` }));
   }
-  const found = await Promise.all(clients.map(ws => nextMessage(ws, msg => msg.type === "matchFound")));
+  const found = await Promise.all(matchWaiters);
   assert.equal(new Set(found.map(m => m.matchId)).size, 1, "all four players must share one match");
   assert.equal(new Set(found.map(m => m.playerId)).size, 4, "all four players must have unique identities");
   assert.equal(new Set(found.map(m => m.seat)).size, 4, "all four seats must be unique");
 
-  const states = await Promise.all(clients.map(ws => nextMessage(ws, msg => msg.type === "gameState")));
+  const states = await Promise.all(stateWaiters);
   assert(states.every(s => s.hand.length === 13), "each player must receive exactly 13 cards");
   assert.equal(states[0].players.length, 4, "match state must contain four players");
 
