@@ -126,7 +126,7 @@ export default function App() {
         <input className="wide-input" value={serverUrl} onChange={e=>setServerUrl(e.target.value)} placeholder="wss://your-server.onrender.com/ws" />
         <div className="mode-switch" role="group" aria-label="Game mode">
           <button className={mode === "free" ? "mode active" : "mode"} onClick={() => setMode("free")}><Spade size={17} /> Free Play <small>Practice & play</small></button>
-          <button className={mode === "challenge" ? "mode active" : "mode"} onClick={() => setMode("challenge")}><Crown size={17} /> Challenge <small>100 virtual coins</small></button>
+          <button className="mode" disabled aria-disabled="true"><Crown size={17} /> Challenge <small>Virtual coins coming soon</small></button>
         </div>
         {!game && <button className="primary-btn" onClick={connectAndQueue}><Users size={19} /> {queued ? "SEARCHING FOR PLAYERS…" : "FIND 3 REAL PLAYERS"}</button>}
         {queued && <button className="secondary-btn cancel-queue" onClick={leaveQueue}><LogOut size={16}/> Leave queue</button>}
